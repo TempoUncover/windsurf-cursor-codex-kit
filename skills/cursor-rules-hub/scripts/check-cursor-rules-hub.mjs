@@ -4,6 +4,7 @@
 // Repository Baseline Suite: TempoUncover/windsurf-cursor-codex-kit (edition e0426d174ea0)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cursor-rules-hub";
 const SKILL_TITLE = "Cursor Rules Hub";

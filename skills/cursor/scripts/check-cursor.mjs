@@ -4,6 +4,7 @@
 // Repository Baseline Suite: TempoUncover/windsurf-cursor-codex-kit (edition d97ed78eb5ef)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cursor";
 const SKILL_TITLE = "Cursor";
