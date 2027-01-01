@@ -4,7 +4,7 @@ description: "Production autonomous coding-agent patterns covering workspace-jai
 license: MIT
 metadata:
   category: "AI Coding Agents"
-  version: "2.5.1"
+  version: "2.4.0"
 ---
 
 # Codex
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Enforcing symlink-safe workspace containment, read-only planning modes, and strict tool allowlists
 - Preventing infinite agent retry loops and context-window overflow via step caps and head+tail output truncation
 - Wiring automated `AGENTS.md` guidance and fail-closed lint/test verification before accepting agent diffs
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-codex.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/codex/scripts/check-codex.mjs --json || node .claude/skills/codex/scripts/check-codex.mjs --json || node .cursor/skills/codex/scripts/check-codex.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/codex/scripts/check-codex.mjs`, `.claude/skills/codex/scripts/check-codex.mjs`, or `.cursor/skills/codex/scripts/check-codex.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -4,7 +4,7 @@ description: "Production Cursor Rules engineering covering `.cursor/rules/*.mdc`
 license: MIT
 metadata:
   category: "AI Coding IDEs"
-  version: "2.5.1"
+  version: "2.4.0"
 ---
 
 # Cursor Rules
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Migrating legacy root `.cursorrules` monoliths into focused, glob-scoped `.mdc` rule modules
 - Writing automated CI linters that validate `.mdc` YAML frontmatter, line budgets, and `alwaysApply` caps
 - Auditing Cursor Rules repositories for stale globs, ambiguous instructions, or contradictory stack policies
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cursor-rules.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node .claude/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node .cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs`, `.claude/skills/cursor-rules/scripts/check-cursor-rules.mjs`, or `.cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs`.)*
 
 ## Architecture & Implementation Rules
 
