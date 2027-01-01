@@ -1,0 +1,13 @@
+{
+  "name": "@tempouncover/windsurf-cursor-codex-kit",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (windsurf, cursor-rules-hub, cursor-rules, cursor, codex).",
+  "scripts": {
+    "postinstall": "node skills/windsurf/scripts/check-windsurf.mjs --json",
+    "prepare": "node skills/windsurf/scripts/check-windsurf.mjs --json",
+    "check": "node skills/windsurf/scripts/check-windsurf.mjs --json",
+    "test": "node skills/windsurf/scripts/check-windsurf.mjs --json"
+  }
+}
