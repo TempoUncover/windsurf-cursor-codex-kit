@@ -16,10 +16,10 @@ Production Agent Skills authoring and packaging patterns covering strict SKILL.m
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-agent-skills.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json || node "$HOME/.agents/skills/agent-skills/scripts/check-agent-skills.mjs" --json || node "%USERPROFILE%/.agents/skills/agent-skills/scripts/check-agent-skills.mjs" --json || node .claude/skills/agent-skills/scripts/check-agent-skills.mjs --json || node .cursor/skills/agent-skills/scripts/check-agent-skills.mjs --json
+node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/agent-skills/scripts/check-agent-skills.mjs`, `.claude/skills/agent-skills/scripts/check-agent-skills.mjs`, `.cursor/skills/agent-skills/scripts/check-agent-skills.mjs` and global `-g` installs at `~/.agents/skills/agent-skills/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/agent-skills/scripts/check-agent-skills.mjs --json` or `node .cursor/skills/agent-skills/scripts/check-agent-skills.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-agent-skills.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

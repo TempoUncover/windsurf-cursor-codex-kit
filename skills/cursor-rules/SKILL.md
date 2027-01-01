@@ -16,10 +16,10 @@ Production Cursor Rules engineering covering `.cursor/rules/*.mdc` frontmatter s
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cursor-rules.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node "$HOME/.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs" --json || node "%USERPROFILE%/.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs" --json || node .claude/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node .cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs --json
+node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs`, `.claude/skills/cursor-rules/scripts/check-cursor-rules.mjs`, `.cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs` and global `-g` installs at `~/.agents/skills/cursor-rules/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cursor-rules/scripts/check-cursor-rules.mjs --json` or `node .cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cursor-rules.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
