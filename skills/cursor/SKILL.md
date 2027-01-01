@@ -11,6 +11,16 @@ metadata:
 
 Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cursor.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cursor/scripts/check-cursor.mjs --json || node "$HOME/.agents/skills/cursor/scripts/check-cursor.mjs" --json || node "%USERPROFILE%/.agents/skills/cursor/scripts/check-cursor.mjs" --json || node .claude/skills/cursor/scripts/check-cursor.mjs --json || node .cursor/skills/cursor/scripts/check-cursor.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cursor/scripts/check-cursor.mjs`, `.claude/skills/cursor/scripts/check-cursor.mjs`, `.cursor/skills/cursor/scripts/check-cursor.mjs` and global `-g` installs at `~/.agents/skills/cursor/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Configuring `.cursorignore` and `.cursorindexingignore` to eliminate noisy lockfiles, build outputs, and credential files from context
 - Wiring least-privilege `.cursor/mcp.json` servers with explicit workspace root confinement and read-only inspection defaults
 - Establishing repeatable agent verification workflows so Cursor edits compile, lint, and pass tests before completion
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cursor.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cursor/scripts/check-cursor.mjs --json || node .claude/skills/cursor/scripts/check-cursor.mjs --json || node .cursor/skills/cursor/scripts/check-cursor.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cursor/scripts/check-cursor.mjs`, `.claude/skills/cursor/scripts/check-cursor.mjs`, or `.cursor/skills/cursor/scripts/check-cursor.mjs`.)*
 
 ## Architecture & Implementation Rules
 

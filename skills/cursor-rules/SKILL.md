@@ -11,6 +11,16 @@ metadata:
 
 Production Cursor Rules engineering covering `.cursor/rules/*.mdc` frontmatter schemas, glob specificity, global rule budgets, conflict detection, and automated CI rule-suite linting.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cursor-rules.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node "$HOME/.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs" --json || node "%USERPROFILE%/.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs" --json || node .claude/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node .cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs`, `.claude/skills/cursor-rules/scripts/check-cursor-rules.mjs`, `.cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs` and global `-g` installs at `~/.agents/skills/cursor-rules/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Migrating legacy root `.cursorrules` monoliths into focused, glob-scoped `.mdc` rule modules
 - Writing automated CI linters that validate `.mdc` YAML frontmatter, line budgets, and `alwaysApply` caps
 - Auditing Cursor Rules repositories for stale globs, ambiguous instructions, or contradictory stack policies
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cursor-rules.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node .claude/skills/cursor-rules/scripts/check-cursor-rules.mjs --json || node .cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cursor-rules/scripts/check-cursor-rules.mjs`, `.claude/skills/cursor-rules/scripts/check-cursor-rules.mjs`, or `.cursor/skills/cursor-rules/scripts/check-cursor-rules.mjs`.)*
 
 ## Architecture & Implementation Rules
 

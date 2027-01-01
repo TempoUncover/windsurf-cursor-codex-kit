@@ -11,6 +11,16 @@ metadata:
 
 Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive disclosure budgets, symlink-safe references, and deterministic CLI validators.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-agent-skills.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json || node "$HOME/.agents/skills/agent-skills/scripts/check-agent-skills.mjs" --json || node "%USERPROFILE%/.agents/skills/agent-skills/scripts/check-agent-skills.mjs" --json || node .claude/skills/agent-skills/scripts/check-agent-skills.mjs --json || node .cursor/skills/agent-skills/scripts/check-agent-skills.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/agent-skills/scripts/check-agent-skills.mjs`, `.claude/skills/agent-skills/scripts/check-agent-skills.mjs`, `.cursor/skills/agent-skills/scripts/check-agent-skills.mjs` and global `-g` installs at `~/.agents/skills/agent-skills/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Enforcing progressive disclosure budgets so metadata loads cheaply while deep references stay on disk
 - Building deterministic skill validators that check kebab-case slugs, YAML 1.2 frontmatter, and link confinement
 - Auditing bundled helper scripts and reference files for zero hidden Unicode, zero credential leaks, and offline execution
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-agent-skills.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json || node .claude/skills/agent-skills/scripts/check-agent-skills.mjs --json || node .cursor/skills/agent-skills/scripts/check-agent-skills.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/agent-skills/scripts/check-agent-skills.mjs`, `.claude/skills/agent-skills/scripts/check-agent-skills.mjs`, or `.cursor/skills/agent-skills/scripts/check-agent-skills.mjs`.)*
 
 ## Architecture & Implementation Rules
 

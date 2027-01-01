@@ -11,6 +11,16 @@ metadata:
 
 Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secrets hygiene.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-windsurf.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/windsurf/scripts/check-windsurf.mjs --json || node "$HOME/.agents/skills/windsurf/scripts/check-windsurf.mjs" --json || node "%USERPROFILE%/.agents/skills/windsurf/scripts/check-windsurf.mjs" --json || node .claude/skills/windsurf/scripts/check-windsurf.mjs --json || node .cursor/skills/windsurf/scripts/check-windsurf.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/windsurf/scripts/check-windsurf.mjs`, `.claude/skills/windsurf/scripts/check-windsurf.mjs`, `.cursor/skills/windsurf/scripts/check-windsurf.mjs` and global `-g` installs at `~/.agents/skills/windsurf/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Keeping Windsurf Cascade rules within per-file (6,000-char) and aggregate (12,000-char) context budgets
 - Building repeatable `.windsurf/workflows/*.md` slash-command playbooks with deterministic terminal verification steps
 - Configuring `.codeiumignore` to block secrets, build artifacts, and vendor dumps from Windsurf indexing and Cascade reads
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-windsurf.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/windsurf/scripts/check-windsurf.mjs --json || node .claude/skills/windsurf/scripts/check-windsurf.mjs --json || node .cursor/skills/windsurf/scripts/check-windsurf.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/windsurf/scripts/check-windsurf.mjs`, `.claude/skills/windsurf/scripts/check-windsurf.mjs`, or `.cursor/skills/windsurf/scripts/check-windsurf.mjs`.)*
 
 ## Architecture & Implementation Rules
 

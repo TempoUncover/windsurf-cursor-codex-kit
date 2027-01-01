@@ -11,6 +11,16 @@ metadata:
 
 Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github/instructions/*.instructions.md` files, reusable prompt files, and CI-aligned verification.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-copilot.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/copilot/scripts/check-copilot.mjs --json || node "$HOME/.agents/skills/copilot/scripts/check-copilot.mjs" --json || node "%USERPROFILE%/.agents/skills/copilot/scripts/check-copilot.mjs" --json || node .claude/skills/copilot/scripts/check-copilot.mjs --json || node .cursor/skills/copilot/scripts/check-copilot.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/copilot/scripts/check-copilot.mjs`, `.claude/skills/copilot/scripts/check-copilot.mjs`, `.cursor/skills/copilot/scripts/check-copilot.mjs` and global `-g` installs at `~/.agents/skills/copilot/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Authoring path-scoped `.github/instructions/*.instructions.md` files using `applyTo` glob frontmatter
 - Creating reusable `.github/prompts/*.prompt.md` workflows and least-privilege Copilot coding-agent setup steps
 - Aligning Copilot code review instructions and `copilot-setup-steps.yml` with real repository CI gates
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-copilot.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/copilot/scripts/check-copilot.mjs --json || node .claude/skills/copilot/scripts/check-copilot.mjs --json || node .cursor/skills/copilot/scripts/check-copilot.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/copilot/scripts/check-copilot.mjs`, `.claude/skills/copilot/scripts/check-copilot.mjs`, or `.cursor/skills/copilot/scripts/check-copilot.mjs`.)*
 
 ## Architecture & Implementation Rules
 
