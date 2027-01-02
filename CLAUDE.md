@@ -2,7 +2,7 @@
 
 ## Overview
 
-This repository provides 7 domain-specific Agent Skills (`windsurf`, `cursor-rules-hub`, `cursor-rules`, `cursor`, `codex`, `copilot`, `agent-skills`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
+This repository provides 10 domain-specific Agent Skills (`windsurf`, `cursor-rules-hub`, `cursor-rules`, `cursor`, `codex`, `copilot`, `agent-skills`, `claude`, `mcp`, `typescript`) compatible with Claude Code, Cursor, OpenAI Codex, Windsurf, Cline, and Roo Code.
 
 ## Repository Structure
 
