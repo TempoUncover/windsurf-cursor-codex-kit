@@ -1,6 +1,6 @@
 ---
 name: codex
-description: "Production autonomous coding-agent patterns covering workspace-jailed file tools, explicit command allowlists, bounded step/output budgets, and deterministic test-gated patches."
+description: "Production autonomous coding-agent patterns covering workspace-jailed file tools, explicit command allowlists, bounded step/output budgets, and deterministic test-gated patches (run `node .agents/skills/codex/scripts/check-codex.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Coding Agents"

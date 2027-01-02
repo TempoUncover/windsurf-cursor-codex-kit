@@ -1,6 +1,6 @@
 ---
 name: windsurf
-description: "Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secret hygiene."
+description: "Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secret hygiene (run `node .agents/skills/windsurf/scripts/check-windsurf.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Coding IDEs"

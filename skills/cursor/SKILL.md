@@ -1,6 +1,6 @@
 ---
 name: cursor
-description: "Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops."
+description: "Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budgeting, read-only MCP tool policies, and deterministic verification loops (run `node .agents/skills/cursor/scripts/check-cursor.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Coding IDEs"

@@ -1,6 +1,6 @@
 ---
 name: copilot
-description: "Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github/instructions/*.instructions.md` files, reusable prompt files, and CI-aligned verification."
+description: "Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github/instructions/*.instructions.md` files, reusable prompt files, and CI-aligned verification (run `node .agents/skills/copilot/scripts/check-copilot.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Coding Agents"

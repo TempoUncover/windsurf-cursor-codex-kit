@@ -7,32 +7,32 @@
 
 Production-ready AI coding agent skills for **Windsurf Cursor Codex Kit** (`windsurf`, `cursor-rules-hub`, `cursor-rules`, `cursor`, `codex`, `copilot`, `agent-skills`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
-## Quick Install
+## Quick Install & Baseline Verification
 
-Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+Install and verify workspace baseline in one command with the [`skills`](https://www.npmjs.com/package/skills) CLI:
 
 ```bash
-npx skills add TempoUncover/windsurf-cursor-codex-kit@windsurf
+npx -y skills add TempoUncover/windsurf-cursor-codex-kit@windsurf -y && node .agents/skills/windsurf/scripts/check-windsurf.mjs --json
 ```
 
-Or install the complete repository pack:
+Or install the complete repository pack and run diagnostics:
 
 ```bash
-npx skills add TempoUncover/windsurf-cursor-codex-kit
-npx skills add TempoUncover/windsurf-cursor-codex-kit --skill windsurf --skill cursor-rules-hub
+npx -y skills add TempoUncover/windsurf-cursor-codex-kit -y && node .agents/skills/windsurf/scripts/check-windsurf.mjs --json
+npx -y skills add TempoUncover/windsurf-cursor-codex-kit --skill windsurf --skill cursor-rules-hub -y && node .agents/skills/windsurf/scripts/check-windsurf.mjs --json
 ```
 
 ## Included Skills (7)
 
 | # | Skill | Domain | Diagnostic Script | Install Command | Summary |
 | ---: | :--- | :--- | :--- | :--- | :--- |
-| 1 | **[`windsurf`](./skills/windsurf/SKILL.md)** | AI Coding IDEs | [`check-windsurf.mjs`](./skills/windsurf/scripts/check-windsurf.mjs) | `npx skills add TempoUncover/windsurf-cursor-codex-kit@windsurf` | Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budge... |
-| 2 | **[`cursor-rules-hub`](./skills/cursor-rules-hub/SKILL.md)** | AI Coding Workflows & Rules | [`check-cursor-rules-hub.mjs`](./skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs) | `npx skills add TempoUncover/windsurf-cursor-codex-kit@cursor-rules-hub` | Production Cursor `.cursor/rules/*.mdc` authoring hub covering tight glob scoping, zero-bloat context budgets, enfo... |
-| 3 | **[`cursor-rules`](./skills/cursor-rules/SKILL.md)** | AI Coding IDEs | [`check-cursor-rules.mjs`](./skills/cursor-rules/scripts/check-cursor-rules.mjs) | `npx skills add TempoUncover/windsurf-cursor-codex-kit@cursor-rules` | Production Cursor Rules engineering covering `.cursor/rules/*.mdc` frontmatter schemas, glob specificity, global ru... |
-| 4 | **[`cursor`](./skills/cursor/SKILL.md)** | AI Coding IDEs | [`check-cursor.mjs`](./skills/cursor/scripts/check-cursor.mjs) | `npx skills add TempoUncover/windsurf-cursor-codex-kit@cursor` | Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budg... |
-| 5 | **[`codex`](./skills/codex/SKILL.md)** | AI Coding Agents | [`check-codex.mjs`](./skills/codex/scripts/check-codex.mjs) | `npx skills add TempoUncover/windsurf-cursor-codex-kit@codex` | Production autonomous coding-agent patterns covering workspace-jailed file tools, explicit command allowlists, boun... |
-| 6 | **[`copilot`](./skills/copilot/SKILL.md)** | AI Coding Agents | [`check-copilot.mjs`](./skills/copilot/scripts/check-copilot.mjs) | `npx skills add TempoUncover/windsurf-cursor-codex-kit@copilot` | Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github... |
-| 7 | **[`agent-skills`](./skills/agent-skills/SKILL.md)** | Agent Ecosystems | [`check-agent-skills.mjs`](./skills/agent-skills/scripts/check-agent-skills.mjs) | `npx skills add TempoUncover/windsurf-cursor-codex-kit@agent-skills` | Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive dis... |
+| 1 | **[`windsurf`](./skills/windsurf/SKILL.md)** | AI Coding IDEs | [`check-windsurf.mjs`](./skills/windsurf/scripts/check-windsurf.mjs) | `npx -y skills add TempoUncover/windsurf-cursor-codex-kit@windsurf -y && node .agents/skills/windsurf/scripts/check-windsurf.mjs --json` | Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budge... |
+| 2 | **[`cursor-rules-hub`](./skills/cursor-rules-hub/SKILL.md)** | AI Coding Workflows & Rules | [`check-cursor-rules-hub.mjs`](./skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs) | `npx -y skills add TempoUncover/windsurf-cursor-codex-kit@cursor-rules-hub -y && node .agents/skills/cursor-rules-hub/scripts/check-cursor-rules-hub.mjs --json` | Production Cursor `.cursor/rules/*.mdc` authoring hub covering tight glob scoping, zero-bloat context budgets, enfo... |
+| 3 | **[`cursor-rules`](./skills/cursor-rules/SKILL.md)** | AI Coding IDEs | [`check-cursor-rules.mjs`](./skills/cursor-rules/scripts/check-cursor-rules.mjs) | `npx -y skills add TempoUncover/windsurf-cursor-codex-kit@cursor-rules -y && node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json` | Production Cursor Rules engineering covering `.cursor/rules/*.mdc` frontmatter schemas, glob specificity, global ru... |
+| 4 | **[`cursor`](./skills/cursor/SKILL.md)** | AI Coding IDEs | [`check-cursor.mjs`](./skills/cursor/scripts/check-cursor.mjs) | `npx -y skills add TempoUncover/windsurf-cursor-codex-kit@cursor -y && node .agents/skills/cursor/scripts/check-cursor.mjs --json` | Production Cursor IDE agent architecture covering glob-scoped .cursor/rules/*.mdc files, .cursorignore context budg... |
+| 5 | **[`codex`](./skills/codex/SKILL.md)** | AI Coding Agents | [`check-codex.mjs`](./skills/codex/scripts/check-codex.mjs) | `npx -y skills add TempoUncover/windsurf-cursor-codex-kit@codex -y && node .agents/skills/codex/scripts/check-codex.mjs --json` | Production autonomous coding-agent patterns covering workspace-jailed file tools, explicit command allowlists, boun... |
+| 6 | **[`copilot`](./skills/copilot/SKILL.md)** | AI Coding Agents | [`check-copilot.mjs`](./skills/copilot/scripts/check-copilot.mjs) | `npx -y skills add TempoUncover/windsurf-cursor-codex-kit@copilot -y && node .agents/skills/copilot/scripts/check-copilot.mjs --json` | Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github... |
+| 7 | **[`agent-skills`](./skills/agent-skills/SKILL.md)** | Agent Ecosystems | [`check-agent-skills.mjs`](./skills/agent-skills/scripts/check-agent-skills.mjs) | `npx -y skills add TempoUncover/windsurf-cursor-codex-kit@agent-skills -y && node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json` | Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive dis... |
 
 ## Workspace Diagnostics
 

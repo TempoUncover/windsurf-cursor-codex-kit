@@ -1,6 +1,6 @@
 ---
 name: agent-skills
-description: "Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive disclosure budgets, symlink-safe references, and deterministic CLI validators."
+description: "Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive disclosure budgets, symlink-safe references, and deterministic CLI validators (run `node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Agent Ecosystems"

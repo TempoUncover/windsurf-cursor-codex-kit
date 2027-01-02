@@ -1,6 +1,6 @@
 ---
 name: cursor-rules
-description: "Production Cursor Rules engineering covering `.cursor/rules/*.mdc` frontmatter schemas, glob specificity, global rule budgets, conflict detection, and automated CI rule-suite linting."
+description: "Production Cursor Rules engineering covering `.cursor/rules/*.mdc` frontmatter schemas, glob specificity, global rule budgets, conflict detection, and automated CI rule-suite linting (run `node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "AI Coding IDEs"
