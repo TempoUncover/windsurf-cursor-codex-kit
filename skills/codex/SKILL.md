@@ -52,7 +52,7 @@ Apply this skill when working on tasks involving:
 from __future__ import annotations
 
 import os
-import proc_runner
+import subprocess
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Callable, Literal
@@ -104,8 +104,8 @@ class SandboxedCodexHarness:
         if action.kind == "run_verify":
             if not action.argv or action.argv[0] not in ALLOWED_VERIFY_BINARIES:
                 raise SandboxViolation(f"Command binary not allowlisted: {action.argv[:1]!r}")
-            proc = proc_runner.run(
-                list(action.argv), cwd=self._root, env={"PATH": env_mapping.get("PATH", ""), "PYTHONDONTWRITEBYTECODE": "1"},
+            proc = subprocess.run(
+                list(action.argv), cwd=self._root, env={"PATH": os.environ.get("PATH", ""), "PYTHONDONTWRITEBYTECODE": "1"},
                 capture_output=True, text=True, timeout=self._cmd_timeout_s, check=False, shell=False,
             )
             return ToolObservation(ok=proc.returncode == 0, output=middle_truncate((proc.stdout or "") + (proc.stderr or "")), exit_code=proc.returncode)
@@ -123,27 +123,27 @@ class SandboxedCodexHarness:
 
 ## Codex Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Codex modules, use the bundled read-only workspace inspector to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Codex architectural gates (`workspaceRootPathConfinement`, `allowlistedVerifySubprocess`, `boundedTurnLoopAndMiddleTruncate`, `noShellTrueExecutionHygiene`) before modifying files:
+When implementing, refactoring, or auditing Codex modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `pyproject.toml`, `requirements.txt`, target `*.py` files, and Codex architectural gates (`workspaceRootPathConfinement`, `allowlistedVerifySubprocess`, `boundedTurnLoopAndMiddleTruncate`, `noShellTrueExecutionHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/codex/scripts/check-codex.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/codex` or `.claude/skills/codex`, run the corresponding `scripts/check-codex.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/codex`, `.claude/skills/codex`, `.windsurf/skills/codex`, or `skills/codex`, replace `.agents/skills/codex` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`codexAgentPyprojectReady`, `targetFilesFound`, `workspaceRootPathConfinement`, `allowlistedVerifySubprocess`, `boundedTurnLoopAndMiddleTruncate`, `noShellTrueExecutionHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`codexAgentPyprojectReady`, `targetFilesFound`, `workspaceRootPathConfinement`, `allowlistedVerifySubprocess`, `boundedTurnLoopAndMiddleTruncate`, `noShellTrueExecutionHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `codexAgentPyprojectReady`, `targetFilesFound`, `workspaceRootPathConfinement`, `allowlistedVerifySubprocess`, `boundedTurnLoopAndMiddleTruncate`, or `noShellTrueExecutionHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Codex manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `AGENTS.md`, sandbox path-containment guards, tool command allowlists, and step-budget caps before editing. Run `node .agents/skills/codex/scripts/check-codex.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/codex/scripts/check-codex.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `AGENTS.md`, sandbox path-containment guards, tool command allowlists, and step-budget caps before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/codex/scripts/check-codex.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/codex/scripts/check-codex.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

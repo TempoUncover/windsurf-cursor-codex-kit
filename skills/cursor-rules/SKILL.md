@@ -44,7 +44,7 @@ Apply this skill when working on tasks involving:
 ### 2. Automated `.mdc` CI Linting & Repository Drift Prevention
 - Run a zero-dependency CI linter over `.cursor/rules/**/*.mdc` on every pull request to enforce valid YAML frontmatter, unique `description` scalars, bounded line counts, and non-empty globs on scoped rules.
 - Verify that every glob directory prefix declared in `.mdc` frontmatter actually exists in the repository so folder renames never silently disable critical architecture rules.
-- Flag accidental secrets patterns, hardcoded workstation paths, or broken local command references inside `.mdc` files before they get committed and broadcast to the team.
+- Flag accidental secret patterns, hardcoded workstation paths, or broken local command references inside `.mdc` files before they get committed and broadcast to the team.
 
 ### 3. Reference Pattern (`scripts/lint-cursor-rules.mjs`)
 
@@ -94,7 +94,7 @@ export async function lintCursorRulesDir(rulesDir) {
     const raw = (await readFile(path.join(rulesDir, file.name), 'utf8')).replace(/\r\n/g, '\n');
     const lineCount = raw.split('\n').length;
     if (lineCount > MAX_RULE_LINES) issues.push({ file: file.name, error: `Exceeds ${MAX_RULE_LINES}-line budget (${lineCount} lines)` });
-    if (SECRET_PATTERN_RE.test(raw)) issues.push({ file: file.name, error: 'Rule file contains a hardcoded secrets pattern' });
+    if (SECRET_PATTERN_RE.test(raw)) issues.push({ file: file.name, error: 'Rule file contains a hardcoded secret pattern' });
     let parsed;
     try {
       parsed = parseMdcFrontmatter(raw);
@@ -122,27 +122,27 @@ export async function lintCursorRulesDir(rulesDir) {
 
 ## Cursor Rules Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Cursor Rules modules, use the bundled read-only workspace inspector to inspect `package.json`, `.cursorignore`, target `*.mjs, *.js, *.ts` files, and Cursor Rules architectural gates (`ruleLineAndAlwaysApplyBudgets`, `mdcYamlFrontmatterParser`, `orphanAndDuplicateDescriptionChecks`, `noUnboundedAlwaysApplyBudgetHygiene`) before modifying files:
+When implementing, refactoring, or auditing Cursor Rules modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `.cursorignore`, target `*.mjs, *.js, *.ts` files, and Cursor Rules architectural gates (`ruleLineAndAlwaysApplyBudgets`, `mdcYamlFrontmatterParser`, `orphanAndDuplicateDescriptionChecks`, `noUnboundedAlwaysApplyBudgetHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cursor-rules` or `.claude/skills/cursor-rules`, run the corresponding `scripts/check-cursor-rules.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cursor-rules`, `.claude/skills/cursor-rules`, `.windsurf/skills/cursor-rules`, or `skills/cursor-rules`, replace `.agents/skills/cursor-rules` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`cursorRulesLinterConfigReady`, `targetFilesFound`, `ruleLineAndAlwaysApplyBudgets`, `mdcYamlFrontmatterParser`, `orphanAndDuplicateDescriptionChecks`, `noUnboundedAlwaysApplyBudgetHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`cursorRulesLinterConfigReady`, `targetFilesFound`, `ruleLineAndAlwaysApplyBudgets`, `mdcYamlFrontmatterParser`, `orphanAndDuplicateDescriptionChecks`, `noUnboundedAlwaysApplyBudgetHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `cursorRulesLinterConfigReady`, `targetFilesFound`, `ruleLineAndAlwaysApplyBudgets`, `mdcYamlFrontmatterParser`, `orphanAndDuplicateDescriptionChecks`, or `noUnboundedAlwaysApplyBudgetHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Cursor Rules manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect all `.cursor/rules/*.mdc` frontmatter blocks, `alwaysApply` totals, glob specificity, and legacy `.cursorrules` files before editing. Run `node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect all `.cursor/rules/*.mdc` frontmatter blocks, `alwaysApply` totals, glob specificity, and legacy `.cursorrules` files before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cursor-rules/scripts/check-cursor-rules.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

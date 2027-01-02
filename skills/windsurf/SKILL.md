@@ -9,7 +9,7 @@ metadata:
 
 # Windsurf
 
-Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secrets hygiene.
+Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secret hygiene.
 
 ## Quick Start
 
@@ -67,7 +67,7 @@ description: "Enforce fail-closed validation, bounded timeouts, structured loggi
 - Wrap multi-table state mutations inside a single database transaction with bounded statement timeouts; never issue unbounded fan-out loops (`Promise.all` over arbitrary user arrays) without a concurrency limiter.
 - Register `SIGINT` and `SIGTERM` shutdown handlers that drain in-flight HTTP requests before closing database connection pools.
 
-## 3. secrets Hygiene & `.codeiumignore` Compliance
+## 3. Secret Hygiene & `.codeiumignore` Compliance
 - Never read, print, or commit `.env*`, private keys, or bearer tokens inside tests, fixtures, or diagnostic logs.
 - Emit structured JSON logs containing `requestId`, `route`, `statusCode`, and `durationMs`, masking authorization headers and customer PII.
 
@@ -79,27 +79,27 @@ description: "Enforce fail-closed validation, bounded timeouts, structured loggi
 
 ## Windsurf Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Windsurf modules, use the bundled read-only workspace inspector to inspect `.windsurf/rules/backend-reliability.md`, `.codeiumignore`, target `*.md` files, and Windsurf architectural gates (`validWindsurfTriggerFrontmatter`, `zodBoundaryAndTimeoutDirectives`, `cascadeVerificationSteps`, `noOversizedAlwaysOnWindsurfRuleHygiene`) before modifying files:
+When implementing, refactoring, or auditing Windsurf modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `.windsurf/rules/backend-reliability.md`, `.codeiumignore`, target `*.md` files, and Windsurf architectural gates (`validWindsurfTriggerFrontmatter`, `zodBoundaryAndTimeoutDirectives`, `cascadeVerificationSteps`, `noOversizedAlwaysOnWindsurfRuleHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/windsurf/scripts/check-windsurf.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/windsurf` or `.claude/skills/windsurf`, run the corresponding `scripts/check-windsurf.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/windsurf`, `.claude/skills/windsurf`, `.windsurf/skills/windsurf`, or `skills/windsurf`, replace `.agents/skills/windsurf` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`windsurfRulesAndCodeiumIgnoreReady`, `targetFilesFound`, `validWindsurfTriggerFrontmatter`, `zodBoundaryAndTimeoutDirectives`, `cascadeVerificationSteps`, `noOversizedAlwaysOnWindsurfRuleHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`windsurfRulesAndCodeiumIgnoreReady`, `targetFilesFound`, `validWindsurfTriggerFrontmatter`, `zodBoundaryAndTimeoutDirectives`, `cascadeVerificationSteps`, `noOversizedAlwaysOnWindsurfRuleHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `windsurfRulesAndCodeiumIgnoreReady`, `targetFilesFound`, `validWindsurfTriggerFrontmatter`, `zodBoundaryAndTimeoutDirectives`, `cascadeVerificationSteps`, or `noOversizedAlwaysOnWindsurfRuleHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Windsurf manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `.windsurf/rules/*.md` frontmatter triggers, character budgets, `.windsurf/workflows/*.md` playbooks, and `.codeiumignore` exclusions before editing. Run `node .agents/skills/windsurf/scripts/check-windsurf.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/windsurf/scripts/check-windsurf.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `.windsurf/rules/*.md` frontmatter triggers, character budgets, `.windsurf/workflows/*.md` playbooks, and `.codeiumignore` exclusions before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/windsurf/scripts/check-windsurf.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/windsurf/scripts/check-windsurf.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

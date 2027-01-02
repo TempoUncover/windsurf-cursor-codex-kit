@@ -123,27 +123,27 @@ export async function validateSkillPackage(skillDir) {
 
 ## Agent Skills Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Agent Skills modules, use the bundled read-only workspace inspector to inspect `package.json`, `SKILL.md`, target `*.mjs, *.js, *.ts` files, and Agent Skills architectural gates (`slugAndFrontmatterValidation`, `progressiveDisclosureLineBudget`, `confinedNonSymlinkReferenceLinks`, `noUnboundedSkillLinesOrSymlinkFollowHygiene`) before modifying files:
+When implementing, refactoring, or auditing Agent Skills modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `SKILL.md`, target `*.mjs, *.js, *.ts` files, and Agent Skills architectural gates (`slugAndFrontmatterValidation`, `progressiveDisclosureLineBudget`, `confinedNonSymlinkReferenceLinks`, `noUnboundedSkillLinesOrSymlinkFollowHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/agent-skills` or `.claude/skills/agent-skills`, run the corresponding `scripts/check-agent-skills.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/agent-skills`, `.claude/skills/agent-skills`, `.windsurf/skills/agent-skills`, or `skills/agent-skills`, replace `.agents/skills/agent-skills` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`agentSkillPackageManifestReady`, `targetFilesFound`, `slugAndFrontmatterValidation`, `progressiveDisclosureLineBudget`, `confinedNonSymlinkReferenceLinks`, `noUnboundedSkillLinesOrSymlinkFollowHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`agentSkillPackageManifestReady`, `targetFilesFound`, `slugAndFrontmatterValidation`, `progressiveDisclosureLineBudget`, `confinedNonSymlinkReferenceLinks`, `noUnboundedSkillLinesOrSymlinkFollowHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `agentSkillPackageManifestReady`, `targetFilesFound`, `slugAndFrontmatterValidation`, `progressiveDisclosureLineBudget`, `confinedNonSymlinkReferenceLinks`, or `noUnboundedSkillLinesOrSymlinkFollowHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Agent Skills manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect `SKILL.md` frontmatter, line budget, `references/` link targets, and companion script boundaries before editing. Run `node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect `SKILL.md` frontmatter, line budget, `references/` link targets, and companion script boundaries before editing.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
