@@ -4,7 +4,7 @@ description: "Production Agent Skills authoring and packaging patterns covering 
 license: MIT
 metadata:
   category: "Agent Ecosystems"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Agent Skills

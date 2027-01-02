@@ -4,7 +4,7 @@ description: "Production autonomous coding-agent patterns covering workspace-jai
 license: MIT
 metadata:
   category: "AI Coding Agents"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Codex

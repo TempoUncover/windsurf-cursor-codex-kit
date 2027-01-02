@@ -4,7 +4,7 @@ description: "Production Windsurf IDE Cascade configuration covering trigger-sco
 license: MIT
 metadata:
   category: "AI Coding IDEs"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Windsurf
