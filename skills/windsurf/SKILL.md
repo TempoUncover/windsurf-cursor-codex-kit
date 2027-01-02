@@ -1,6 +1,6 @@
 ---
 name: windsurf
-description: "Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secret hygiene."
+description: "Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secret hygiene. Includes bundled read-only workspace baseline inspector (`node .agents/skills/windsurf/scripts/check-windsurf.mjs --json`)."
 license: MIT
 metadata:
   category: "AI Coding IDEs"
@@ -11,7 +11,7 @@ metadata:
 
 Production Windsurf IDE Cascade configuration covering trigger-scoped `.windsurf/rules/*.md` files, character-budget discipline, `.windsurf/workflows/` playbooks, and `.codeiumignore` secret hygiene.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add TempoUncover/windsurf-cursor-codex-kit@windsurf -y && node .agents/skills/windsurf/scripts/check-windsurf.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/windsurf/scripts/check-windsurf.mjs`, `.cursor/skills/windsurf/scripts/check-windsurf.mjs`, or `.claude/skills/windsurf/scripts/check-windsurf.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/windsurf/scripts/check-windsurf.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/windsurf/scripts/check-windsurf.mjs --json` (or `node .cursor/skills/windsurf/scripts/check-windsurf.mjs --json` / `node .claude/skills/windsurf/scripts/check-windsurf.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/windsurf/scripts/check-windsurf.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
