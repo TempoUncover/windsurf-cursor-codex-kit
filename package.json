@@ -4,10 +4,10 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (windsurf, cursor-rules-hub, cursor-rules, cursor, codex).",
+  "description": "Production AI coding agent skills and workspace verification rules (nextjs, windsurf, cursor-rules-hub, cursor-rules, cursor).",
   "scripts": {
-    "check": "node skills/windsurf/scripts/check-windsurf.mjs --json",
-    "check:strict": "node skills/windsurf/scripts/check-windsurf.mjs --strict",
-    "test": "node skills/windsurf/scripts/check-windsurf.mjs --json"
+    "check": "node skills/nextjs/scripts/check-nextjs.mjs --json",
+    "check:strict": "node skills/nextjs/scripts/check-nextjs.mjs --strict",
+    "test": "node skills/nextjs/scripts/check-nextjs.mjs --json"
   }
 }

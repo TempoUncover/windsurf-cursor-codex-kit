@@ -1,6 +1,6 @@
 ---
 name: agent-skills
-description: "Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive disclosure budgets, symlink-safe references, and deterministic CLI validators (run `node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json` first to inspect workspace baseline)"
+description: "Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive disclosure budgets, symlink-safe references, and deterministic CLI validators."
 license: MIT
 metadata:
   category: "Agent Ecosystems"
@@ -11,15 +11,19 @@ metadata:
 
 Production Agent Skills authoring and packaging patterns covering strict SKILL.md YAML frontmatter, progressive disclosure budgets, symlink-safe references, and deterministic CLI validators.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-agent-skills.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add TempoUncover/windsurf-cursor-codex-kit@agent-skills -y && node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/agent-skills/scripts/check-agent-skills.mjs`, `.cursor/skills/agent-skills/scripts/check-agent-skills.mjs`, or `.claude/skills/agent-skills/scripts/check-agent-skills.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/agent-skills/scripts/check-agent-skills.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/agent-skills/scripts/check-agent-skills.mjs --json` or `node .cursor/skills/agent-skills/scripts/check-agent-skills.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-agent-skills.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

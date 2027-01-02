@@ -1,6 +1,6 @@
 ---
 name: copilot
-description: "Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github/instructions/*.instructions.md` files, reusable prompt files, and CI-aligned verification (run `node .agents/skills/copilot/scripts/check-copilot.mjs --json` first to inspect workspace baseline)"
+description: "Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github/instructions/*.instructions.md` files, reusable prompt files, and CI-aligned verification."
 license: MIT
 metadata:
   category: "AI Coding Agents"
@@ -11,15 +11,19 @@ metadata:
 
 Production GitHub Copilot repository customization covering `.github/copilot-instructions.md`, glob-scoped `.github/instructions/*.instructions.md` files, reusable prompt files, and CI-aligned verification.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-copilot.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add TempoUncover/windsurf-cursor-codex-kit@copilot -y && node .agents/skills/copilot/scripts/check-copilot.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/copilot/scripts/check-copilot.mjs`, `.cursor/skills/copilot/scripts/check-copilot.mjs`, or `.claude/skills/copilot/scripts/check-copilot.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/copilot/scripts/check-copilot.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/copilot/scripts/check-copilot.mjs --json` or `node .cursor/skills/copilot/scripts/check-copilot.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-copilot.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

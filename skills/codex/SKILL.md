@@ -1,6 +1,6 @@
 ---
 name: codex
-description: "Production autonomous coding-agent patterns covering workspace-jailed file tools, explicit command allowlists, bounded step/output budgets, and deterministic test-gated patches (run `node .agents/skills/codex/scripts/check-codex.mjs --json` first to inspect workspace baseline)"
+description: "Production autonomous coding-agent patterns covering workspace-jailed file tools, explicit command allowlists, bounded step/output budgets, and deterministic test-gated patches."
 license: MIT
 metadata:
   category: "AI Coding Agents"
@@ -11,15 +11,19 @@ metadata:
 
 Production autonomous coding-agent patterns covering workspace-jailed file tools, explicit command allowlists, bounded step/output budgets, and deterministic test-gated patches.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-codex.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add TempoUncover/windsurf-cursor-codex-kit@codex -y && node .agents/skills/codex/scripts/check-codex.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/codex/scripts/check-codex.mjs`, `.cursor/skills/codex/scripts/check-codex.mjs`, or `.claude/skills/codex/scripts/check-codex.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/codex/scripts/check-codex.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/codex/scripts/check-codex.mjs --json` or `node .cursor/skills/codex/scripts/check-codex.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-codex.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
